@@ -8,7 +8,7 @@ export async function getPlants (){
         if (!response.ok){
             throw new   Error ("Error de chargement");
         }
-        const data = response.json();
+        const data = await  response.json();
 
     return data.plants;
 }
