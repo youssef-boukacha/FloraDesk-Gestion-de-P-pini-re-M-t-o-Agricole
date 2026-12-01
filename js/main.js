@@ -1,4 +1,5 @@
 import { getPlants } from "./api.js";
-import { Display } from "./ui.js";
+import { Display, calculatedKPIs } from "./ui.js";
 const plantss = await getPlants();
 Display(plantss);
+calculatedKPIs(plantss);
