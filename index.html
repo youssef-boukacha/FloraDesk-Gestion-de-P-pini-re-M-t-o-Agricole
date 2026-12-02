@@ -416,7 +416,7 @@
                         Nom de la plante
                     </label>
 
-                    <input id="plant-name" type="text" required
+                    <input id="plant-name" type="text" 
                         placeholder="Ex: Monstera Deliciosa"
                         class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600">
                 <span id="name-error"> </span>
@@ -440,7 +440,7 @@
                         Catégorie
                     </label>
 
-                    <select id="plant-category" required
+                    <select id="plant-category" 
                         class="w-full border border-gray-200 rounded-xl px-4 py-3 bg-white outline-none focus:border-green-600">
 
                         <option value="">Choisir une catégorie</option>
@@ -450,7 +450,7 @@
                         <option value="succulent">Succulente</option>
 
                     </select>
-                    <span id="categories-id"></span>
+                    <span id="categories-errors"></span>
                 </div>
 
 
@@ -468,7 +468,7 @@
                         <option value="Ombre">Ombre</option>
 
                     </select>
-                    <span id="Exposition-id"></span>
+                    <span id="Exposition-errors"></span>
                 </div>
 
 
@@ -501,10 +501,10 @@
 
                 <div>
                     <label for="plant-image" class="block text-sm font-medium mb-2">
-                        URL de l'image (optionnelle)
+                        URL de l'image 
                     </label>
 
-                    <input id="plant-image" type="url"
+                    <input id="plant-image" type="url" 
                         placeholder="https://example.com/image.jpg"
                         class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600">
                 <span id="img-error"></span>

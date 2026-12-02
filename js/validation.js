@@ -1,4 +1,6 @@
 const Form = document.querySelector('#plant-form')
+const cards = document.querySelector('#plants-container');
+
 const Nom = document.querySelector('#plant-id');
 const NomScientifique= document.querySelector('#scientific-name');
 const Price= document.querySelector('#plant-price');
@@ -14,43 +16,80 @@ const RegexQuantity=/^\d+$/;
 const regexImage = /^https?:\/\/.+\.(jpg|jpeg|png|webp)(\?.*)?$/i;
 
 
+export function validation (){
 
-Form.addEventListener ("submit", (event)=>{
+    Form.addEventListener ("submit", (event)=>{
 
     event.preventDefault();
-    
+ document.querySelector('#name-error').textContent = "";
+document.querySelector('#nameScientifique-error').textContent = "";
+document.querySelector('#categories-errors').textContent = "";
+document.querySelector('#Exposition-errors').textContent = "";
+document.querySelector('#quantity-error').textContent = "";
+document.querySelector('#prix-error').textContent = "";
+document.querySelector('#img-error').textContent = "";
+    let isValid = true;
 
-if ( Nom.value.trim() === ""||!RegexNom.test(Nom.value)){
- document.querySelector('#name-error').textContent="Le nom est invalide";
-    
+if ( Nom.value.trim() === ""){
+ document.querySelector('#name-error').textContent="entrez une nom";
+ isValid = false;
 }
-if (NomScientifique.value.trim()=== "" || !RegexNomScientifique.test(NomScientifique.value)){
-document.querySelector("#nameScientifique-error").textContent="Le nom scientifique invalid"
+
+
+else if ((!RegexNom.test(Nom.value))){
+ 
+    document.querySelector('#name-error').textContent="Le nom est invalide";
+isValid = false;
+}
+
+if (NomScientifique.value.trim()=== ""){
+document.querySelector("#nameScientifique-error").textContent="entrez une nom scientifique"
+isValid = false;
+}
+
+else if (  !RegexNomScientifique.test(NomScientifique.value)){
+    document.querySelector("#nameScientifique-error").textContent="Le nom scientifique invalid"
+isValid = false;
 }
 
 if (categories.value ==="" ){
-document.querySelector('#categories-id').textContent="choisis une categories"
+document.querySelector('#categories-errors').textContent="choisis une categories"
+isValid = false;
 }
 
 if (Exposition.value ===""){
-document.querySelector('plant-exposure').textContent="choisis une exposition"  
+document.querySelector('#Exposition-errors').textContent="choisis une exposition" 
+isValid = false; 
 }
 
-if (Quantity.value.trim() ==="" || !RegexQuantity.test(Quantity.value)){
-    document.querySelector('#quantity-error').textContent=("La quantité est obligatoire")
+if (Quantity.value.trim() ==="") {
+    document.querySelector('#quantity-error').textContent= "La quantité est obligatoire."
+    isValid = false;
+}
+else if (!RegexQuantity.test(Quantity.value)){
+        document.querySelector('#quantity-error').textContent="La quantité doit être un nombre entier positif ou nul."
+        isValid = false;
 }
 
-if (Price.value.trim()==="" || !RegexPrice.test(Price.value)){
+if ( !RegexPrice.test(Price.value)){
     document.querySelector('#prix-error').textContent=("Le prix doit être un nombre positif ou nul.");
+    isValid = false;
 }
 
 if (Image.value.trim()===""){
-    errors.push("entrez lien de photo");
+    document.querySelector('#img-error').textContent=("entrez lien de photo");
+    isValid = false;
 }
 
 else if ( !regexImage.test(Image.value)){
-    errors.push("L'URL de l'image est invalide.");
+   document.querySelector('#img-error').textContent=("L'URL de l'image est invalide.");
+   isValid = false;
+}
+ 
+ if (isValid){
+
 }
 
 
 })
+}

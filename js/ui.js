@@ -2,7 +2,7 @@ const cards = document.querySelector('#plants-container');
 const KPI1 = document.querySelector('#total-references');
 const KPI2= document.querySelector('#total-quantity');
 const KPI3= document.querySelector('#total-value');
-import { getPlants } from "./api.js";
+
 export function Display (plants){
     cards.innerHTML="";
     plants.forEach(card => {
