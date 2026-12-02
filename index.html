@@ -389,7 +389,7 @@
 
     <!-- ADD / EDIT PLANT MODAL -->
     <div id="plant-modal"
-        class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+        class=" fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
 
         <div class="bg-white rounded-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto p-6">
 
@@ -419,7 +419,8 @@
                     <input id="plant-name" type="text" required
                         placeholder="Ex: Monstera Deliciosa"
                         class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600">
-                </div>
+                <span id="name-error"> </span>
+                    </div>
 
 
                 <div>
@@ -430,7 +431,8 @@
                     <input id="scientific-name" type="text"
                         placeholder="Ex: Monstera deliciosa"
                         class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600">
-                </div>
+               <span id="nameScientifique-error"></span>
+                    </div>
 
 
                 <div>
@@ -448,6 +450,7 @@
                         <option value="succulent">Succulente</option>
 
                     </select>
+                    <span id="categories-id"></span>
                 </div>
 
 
@@ -465,6 +468,7 @@
                         <option value="Ombre">Ombre</option>
 
                     </select>
+                    <span id="Exposition-id"></span>
                 </div>
 
 
@@ -478,7 +482,8 @@
                         <input id="plant-quantity" type="number" min="0" required
                             placeholder="Ex: 25"
                             class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600">
-                    </div>
+                   <span id="quantity-error"></span>
+                        </div>
 
                     <div>
                         <label for="plant-price" class="block text-sm font-medium mb-2">
@@ -488,7 +493,8 @@
                         <input id="plant-price" type="number" min="0" step="0.01" required
                             placeholder="Ex: 120"
                             class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600">
-                    </div>
+                   <span id="prix-error"></span>
+                        </div>
 
                 </div>
 
@@ -501,7 +507,8 @@
                     <input id="plant-image" type="url"
                         placeholder="https://example.com/image.jpg"
                         class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-green-600">
-                </div>
+                <span id="img-error"></span>
+                    </div>
 
 
                 <div class="flex justify-end gap-3 pt-4">

@@ -1,4 +1,5 @@
 const url = "./data/plants.json";
+ 
 
 export async function getPlants (){
 
@@ -18,3 +19,4 @@ catch(error){
     throw error;
 }
 }
+
