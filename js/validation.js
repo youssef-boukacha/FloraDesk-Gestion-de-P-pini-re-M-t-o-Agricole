@@ -1,3 +1,4 @@
+const Form = document.querySelector('#plant-form')
 const Nom = document.querySelector('#plant-id');
 const NomScientifique= document.querySelector('#scientific-name');
 const Price= document.querySelector('#plant-price');
@@ -12,39 +13,44 @@ const RegexPrice= /^\d+(\.\d{1,2})?$/;
 const RegexQuantity=/^\d+$/;
 const regexImage = /^https?:\/\/.+\.(jpg|jpeg|png|webp)(\?.*)?$/i;
 
-const errors = [];
+
+
+Form.addEventListener ("submit", (event)=>{
+
+    event.preventDefault();
+    
 
 if ( Nom.value.trim() === ""||!RegexNom.test(Nom.value)){
-    errors.push("Input Invalid");
-// const span = document.querySelector('#name-error').textContent="Input Invalid"
+ document.querySelector('#name-error').textContent="Le nom est invalide";
     
 }
 if (NomScientifique.value.trim()=== "" || !RegexNomScientifique.test(NomScientifique.value)){
-    errors.push("le nom Scientifique Invalid");
+document.querySelector("#nameScientifique-error").textContent="Le nom scientifique invalid"
 }
 
 if (categories.value ==="" ){
-    errors.push('choisis une categories')
+document.querySelector('#categories-id').textContent="choisis une categories"
 }
 
 if (Exposition.value ===""){
-    errors.push("choisis un exposition");
-    
+document.querySelector('plant-exposure').textContent="choisis une exposition"  
 }
 
 if (Quantity.value.trim() ==="" || !RegexQuantity.test(Quantity.value)){
-    errors.push("La quantité est obligatoire")
+    document.querySelector('#quantity-error').textContent=("La quantité est obligatoire")
 }
 
 if (Price.value.trim()==="" || !RegexPrice.test(Price.value)){
-    errors.push("Le prix doit être un nombre positif ou nul.");
+    document.querySelector('#prix-error').textContent=("Le prix doit être un nombre positif ou nul.");
 }
 
 if (Image.value.trim()===""){
     errors.push("entrez lien de photo");
 }
 
-if ( !regexImage.test(Image.value)){
+else if ( !regexImage.test(Image.value)){
     errors.push("L'URL de l'image est invalide.");
 }
 
+
+})
