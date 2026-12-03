@@ -1,12 +1,12 @@
 const Form = document.querySelector('#plant-form')
 
-const Nom = document.querySelector('#plant-name');
-const NomScientifique= document.querySelector('#scientific-name');
-const Price= document.querySelector('#plant-price');
-const Quantity= document.querySelector('#plant-quantity');
-const Image = document.querySelector('#plant-image');
-const categories = document.querySelector('#plant-category');
-const Exposition = document.querySelector('#plant-exposure');
+export const Nom = document.querySelector('#plant-name');
+export const NomScientifique= document.querySelector('#scientific-name');
+export const Price= document.querySelector('#plant-price');
+export const Quantity= document.querySelector('#plant-quantity');
+export const Image = document.querySelector('#plant-image');
+export const categories = document.querySelector('#plant-category');
+export const Exposition = document.querySelector('#plant-exposure');
 
 const RegexNom=/^[A-Za-zÀ-ÿ\s'-]+$/;
 const RegexNomScientifique=  /^[A-Z][a-z]+(\s[a-z]+)+$/;

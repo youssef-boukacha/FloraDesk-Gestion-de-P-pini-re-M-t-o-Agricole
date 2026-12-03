@@ -1,13 +1,14 @@
 import { getPlants } from "./api.js";
 import { Display, calculatedKPIs } from "./ui.js";
 import { validation } from "./validation.js";
-const plantss = await getPlants();
+let plantss = await getPlants();
 const AddPlants= document.querySelector('#add-plant-btn')
 const formDiv = document.querySelector("#plant-modal");
 const CloseBtn= document.querySelector('#close-modal-btn')
 const annulerBtn = document.querySelector("#cancel-modal-btn")
 const forme = document.querySelector('#plant-form');
 const spanErrors = document.querySelectorAll('.errors');
+const carteDePlante = document.querySelector('#plants-container')
 
 Display(plantss);
 calculatedKPIs(plantss);
@@ -34,3 +35,33 @@ annulerBtn.addEventListener('click',()=>{
 
 
 })
+
+carteDePlante.addEventListener('click',(event)=>{
+
+const boutton = event.target.closest("[data-action]")
+if(!boutton){
+    return;
+}
+
+const id = boutton.closest("[data-id]").dataset.id;
+
+if (boutton.dataset.action === "modifier"){
+modifier(id);
+}
+if (boutton.dataset.action === "supprimer"){
+SupprimerPlante(id);
+}
+})
+
+ function SupprimerPlante (id){
+    
+    plantss= plantss.filter(plant => plant.id != id);
+    Display(plantss);
+    calculatedKPIs(plantss);
+}
+
+function modifier (id){
+    const objectPlant = plantss.find (plant =>plant.id === id)
+    
+    
+}
