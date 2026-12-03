@@ -2,6 +2,9 @@ const cards = document.querySelector('#plants-container');
 const KPI1 = document.querySelector('#total-references');
 const KPI2= document.querySelector('#total-quantity');
 const KPI3= document.querySelector('#total-value');
+const temperature = document.querySelector('#temperature')
+const windspeed = document.querySelector('#wind-speed')
+const winter =document.querySelector('#precipitation')
 
 export function Display (plants){
     cards.innerHTML="";
@@ -51,4 +54,12 @@ export function Display (plants){
    KPI3.textContent=`${valeurLinventaire} DH`
 }
 
- 
+ export function afficherWeather  (weather){
+     
+    temperature.textContent = weather.current.temperature_2m+" °C" ;
+
+    winter.textContent = weather.current.precipitation +  "mm" ;
+
+    windspeed.textContent = weather.current.wind_speed_10m+ " km/h";
+
+    }
