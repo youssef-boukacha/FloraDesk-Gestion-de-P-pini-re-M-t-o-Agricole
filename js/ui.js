@@ -6,16 +6,27 @@ const KPI3= document.querySelector('#total-value');
 export function Display (plants){
     cards.innerHTML="";
     plants.forEach(card => {
-        cards.innerHTML += `<article class ="id="${card.id}" bg-white  rounded-2xl border border-gray-100 shadow-sm">
+        cards.innerHTML += `<article class =${card.id}" bg-white  rounded-2xl border border-gray-100 shadow-sm" data-id=${card.id}>
                             <div>
                             <img class="w-full h-48 object-cover rounded-2xl"
                             src = "${card.image}" 
                             alt ="${card.name}">
                              </div>
                             <h2 class = "font-bold"> ${card.name}</h2>
+                              ${card.quantity <= 5
+                    ? `<span class="inline-block bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs font-semibold">
+                        Stock faible
+                       </span>`
+                    : ""}
+
                             <div class= "flex flex-col-2 justify-between gap-3">
                             <p class ="font-normal text-black"> Quantity:${card.quantity}</p>
                             <p class = "font-bold"> prix: ${card.price}DH </p>
+                          </div>
+                           
+                          <div class= "flex flex-col-2 justify-between pt-4 gap-2">
+                            <button type="button" data-action="modifier" class= "bg-[#E7FFDB] rounded-md shadow-md h-8"> Modifier</button>
+                            <button type="button" data-action= "supprimer" class= "bg-[#FF0000] rounded-md shadow-md h-8"> Supprimer</button>
                             </div>
                             </article>
                             `
