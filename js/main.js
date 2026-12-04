@@ -10,6 +10,8 @@ const forme = document.querySelector('#plant-form');
 const spanErrors = document.querySelectorAll('.errors');
 const carteDePlante = document.querySelector('#plants-container')
 const BtnRecherche = document.querySelector('#search-city-btn')
+const searchBtn = document.querySelector('#search-input');
+const categoryFilter = document.querySelector('#category-filter')
  
 Display(plantss);
 calculatedKPIs(plantss);
@@ -83,7 +85,7 @@ function modifier (id){
 
     
 }
-
+/////////  de RECHERCHE
 BtnRecherche.addEventListener('click', async()=>{
     const searchCity= document.querySelector('#city-input').value;
   try {
@@ -96,3 +98,18 @@ BtnRecherche.addEventListener('click', async()=>{
     }
 
 })
+
+searchBtn.addEventListener('input', ()=>{
+
+const existPlante = plantss.filter(plant=> plant.name.toLowerCase().includes(searchBtn.value.toLowerCase()))
+if(existPlante.length > 0)  {
+       return  Display(existPlante)    }
+     
+       else {return Display(plantss)}
+
+    }
+)
+
+const plantCregories = plantss.filter(plant => plant.category === categoryFilter.value){
+    
+}
