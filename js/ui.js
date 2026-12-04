@@ -5,6 +5,7 @@ const KPI3= document.querySelector('#total-value');
 const temperature = document.querySelector('#temperature')
 const windspeed = document.querySelector('#wind-speed')
 const winter =document.querySelector('#precipitation')
+const adviceWaetehr= document.querySelector('#weather-advice')
 
 export function Display (plants){
     cards.innerHTML="";
@@ -51,15 +52,33 @@ export function Display (plants){
     //// Valeur de l'inventaire
    const valeurLinventaire = data.reduce((totale, plant)=>
     {return totale+plant.price},0)
-   KPI3.textContent=`${valeurLinventaire} DH`
+   KPI3.textContent=`${valeurLinventaire} MAD`
 }
 
  export function afficherWeather  (weather){
-     
+     const advices = []
     temperature.textContent = weather.current.temperature_2m+" °C" ;
 
     winter.textContent = weather.current.precipitation +  "mm" ;
 
     windspeed.textContent = weather.current.wind_speed_10m+ " km/h";
+  
+    if (weather.current.temperature_2m >=30 ){
+         advices.push (`Pensez à arroser vos plantes tôt le matin.`)
+    }
+     if ( weather.current.precipitation >= 5){
+        advices.push(`Réduisez l'arrosage pour éviter l'excès d'eau.`)
+    }
+    if( weather.current.wind_speed_10m >=40 )
+        {
+            advices.push (  `Protégez les jeunes plantes contre les vents forts.`)
+    }
+     if (advices.length=== 0){
+          advices.push("Conditions météo favorables pour l'entretien des plantes.");
+    }
+     
+    adviceWaetehr.textContent = advices.join(" | ");
+    
 
     }
+    

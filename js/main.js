@@ -11,7 +11,8 @@ const spanErrors = document.querySelectorAll('.errors');
 const carteDePlante = document.querySelector('#plants-container')
 const BtnRecherche = document.querySelector('#search-city-btn')
 const searchBtn = document.querySelector('#search-input');
-const categoryFilter = document.querySelector('#category-filter')
+const categoryFilter = document.querySelector('#category-filter');
+const sortSelect = document.querySelector('#sort-select');
  
 Display(plantss);
 calculatedKPIs(plantss);
@@ -87,17 +88,19 @@ function modifier (id){
 }
 /////////  de RECHERCHE
 BtnRecherche.addEventListener('click', async()=>{
+const weatherError = document.querySelector('#weather-error')
     const searchCity= document.querySelector('#city-input').value;
+     weatherError.textContent = "";
   try {
         const weather = await informationDeCity(searchCity);
 
         afficherWeather(weather);
 
     } catch (error) {
-        console.log(error);
-    }
+ weatherError.textContent = error.message;    }
 
 })
+
 
 searchBtn.addEventListener('input', ()=>{
 
@@ -110,6 +113,44 @@ if(existPlante.length > 0)  {
     }
 )
 
-const plantCregories = plantss.filter(plant => plant.category === categoryFilter.value){
+categoryFilter.addEventListener('change',()=>{
+    const plantCtegories = plantss.filter(plant => plant.category === categoryFilter.value)
+
+
+Display(plantCtegories)
+
+
+})
     
-}
+
+sortSelect.addEventListener('change',()=>{
+   
+    if(sortSelect.value === 'name-asc'){
+     plantss.sort((a, b)=> a.name.localeCompare(b.name))
+    Display(plantss);}
+
+    else if (sortSelect.value==='name-desc'){
+        plantss.sort((a, b)=> b.name.localeCompare(a.name))
+    Display(plantss)
+    }
+
+     else if (sortSelect.value==='price-asc'){
+        plantss.sort((a, b)=> b.price - a.price)
+    Display(plantss)
+    }
+    
+     else if (sortSelect.value==='price-desc'){
+        plantss.sort((a, b)=> a.price - b.price)
+    Display(plantss)
+    }
+
+    else if (sortSelect.value==='quantity-asc'){
+        plantss.sort((a, b)=> b.quantity - a.quantity)
+    Display(plantss)
+    }
+
+    else {
+        plantss.sort((a, b) => a.quantity- b.quantity) 
+        Display(plantss)
+    }
+})

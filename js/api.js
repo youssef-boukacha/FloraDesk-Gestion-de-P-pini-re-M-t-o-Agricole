@@ -31,11 +31,14 @@ export async function informationDeCity (city){
      
      const dataMeteo = await response.json();
 
+ if (!dataMeteo.results || dataMeteo.results.length === 0) {
+            throw new Error("Ville introuvable.");
+        }
+
      const citydata = dataMeteo.results[0];
   return  await  MeteoDeCity(citydata.latitude, citydata.longitude) 
     }
     catch  (error){
-        console.log("erreur", error);
         throw error;
     }
 
@@ -47,7 +50,7 @@ export async function MeteoDeCity (latitude, longitude){
     try {
          const response= await fetch (`${aPIMeteo}/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,precipitation,wind_speed_10m`)
             if (!response.ok){
-                throw new Error ("error de chargement ")
+                throw new Error ("Impossible de récupérer les données météo. ")
             }
             const weather = await response.json();
             return weather;
