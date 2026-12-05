@@ -77,7 +77,7 @@ export function Display (plants){
           advices.push("Conditions météo favorables pour l'entretien des plantes.");
     }
      
-    adviceWaetehr.textContent = advices.join(" | ");
+    adviceWaetehr.textContent = `${advices.join(" | ")}`;
     
 
     }

@@ -13,11 +13,9 @@ const BtnRecherche = document.querySelector('#search-city-btn')
 const searchBtn = document.querySelector('#search-input');
 const categoryFilter = document.querySelector('#category-filter');
 const sortSelect = document.querySelector('#sort-select');
- 
 Display(plantss);
 calculatedKPIs(plantss);
 validation(plantss);
-
 
 /// afficher FORME if click of btn ajout de plant
     AddPlants.addEventListener("click", () =>{ 
@@ -86,7 +84,7 @@ function modifier (id){
 
     
 }
-/////////  de RECHERCHE
+/////////   RECHERCHE POUR METEO DE VILLE
 BtnRecherche.addEventListener('click', async()=>{
 const weatherError = document.querySelector('#weather-error')
     const searchCity= document.querySelector('#city-input').value;
@@ -100,57 +98,61 @@ const weatherError = document.querySelector('#weather-error')
  weatherError.textContent = error.message;    }
 
 })
+    const plantsCount = document.querySelector('#plants-count')
+    plantsCount.textContent= plantss.length
 
+function applyFilters (){
+    let result =[...plantss]
 
-searchBtn.addEventListener('input', ()=>{
-
-const existPlante = plantss.filter(plant=> plant.name.toLowerCase().includes(searchBtn.value.toLowerCase()))
-if(existPlante.length > 0)  {
-       return  Display(existPlante)    }
-     
-       else {return Display(plantss)}
+        const valeur = searchBtn.value.toLowerCase().trim();
+        if (valeur !== ""){
+            result = result.filter(plant => plant.name.toLowerCase().includes(valeur))
+        plantsCount.textContent= result.length;
+        
+        }
+ 
+        // filter categories 
+        if (categoryFilter.value !== "all") {
+        result = result.filter(plant =>  plant.category === categoryFilter.value);
+          plantsCount.textContent= result.length;
+  }   
+ 
+ 
+    // 3. SORT
+    if (sortSelect.value === "name-asc") {result.sort((a, b) => a.name.localeCompare(b.name));
 
     }
-)
 
-categoryFilter.addEventListener('change',()=>{
-    const plantCtegories = plantss.filter(plant => plant.category === categoryFilter.value)
+    else if (sortSelect.value === "name-desc") {
+        result.sort((a, b) => b.name.localeCompare(a.name));
 
-
-Display(plantCtegories)
-
-
-})
-    
-
-sortSelect.addEventListener('change',()=>{
-   
-    if(sortSelect.value === 'name-asc'){
-     plantss.sort((a, b)=> a.name.localeCompare(b.name))
-    Display(plantss);}
-
-    else if (sortSelect.value==='name-desc'){
-        plantss.sort((a, b)=> b.name.localeCompare(a.name))
-    Display(plantss)
     }
 
-     else if (sortSelect.value==='price-asc'){
-        plantss.sort((a, b)=> b.price - a.price)
-    Display(plantss)
-    }
-    
-     else if (sortSelect.value==='price-desc'){
-        plantss.sort((a, b)=> a.price - b.price)
-    Display(plantss)
+    else if (sortSelect.value === "price-asc") {
+        result.sort((a, b) => a.price - b.price);
+
     }
 
-    else if (sortSelect.value==='quantity-asc'){
-        plantss.sort((a, b)=> b.quantity - a.quantity)
-    Display(plantss)
+    else if (sortSelect.value === "price-desc") {
+        result.sort((a, b) => b.price - a.price);
+
     }
 
-    else {
-        plantss.sort((a, b) => a.quantity- b.quantity) 
-        Display(plantss)
+    else if (sortSelect.value === "quantity-asc") {
+        result.sort((a, b) => a.quantity - b.quantity);
+
     }
-})
+
+    else if (sortSelect.value === "quantity-desc") {
+        result.sort((a, b) => b.quantity - a.quantity);
+
+    }
+
+    Display(result);
+}
+
+searchBtn.addEventListener("input", applyFilters);
+
+categoryFilter.addEventListener("change", applyFilters);
+
+sortSelect.addEventListener("change", applyFilters);
