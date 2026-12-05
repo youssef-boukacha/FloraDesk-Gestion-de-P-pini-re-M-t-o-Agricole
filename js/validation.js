@@ -13,6 +13,8 @@ const RegexNomScientifique=  /^[A-Z][a-z]+(\s[a-z]+)+$/;
 const RegexPrice= /^\d+(\.\d{1,2})?$/;
 const RegexQuantity=/^\d+$/;
 const regexImage = /^https?:\/\/.+\.(jpg|jpeg|png|webp)(\?.*)?$/i;
+const plantsCount = document.querySelector('#plants-count')
+
 
 import { Display } from "./ui.js";
 export function validation (plants){
@@ -103,8 +105,9 @@ const newPlant = {
     image: Image.value.trim()
 };
 plants.push(newPlant);
-Display(plants);
-    Form.reset(); 
+   Display(plants);
+    plantsCount.textContent= plants.length
+   Form.reset(); 
     formDiv.classList.add("hidden");
 }
 })

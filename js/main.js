@@ -67,9 +67,6 @@ SupprimerPlante(id);
 }
 
 function modifier (id){
-  
- 
-    
  const objectPlant = plantss.find (plant =>plant.id === id)
 
  document.querySelector('#plant-name').value = objectPlant.name;
