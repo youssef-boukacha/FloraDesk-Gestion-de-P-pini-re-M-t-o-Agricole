@@ -104,8 +104,10 @@ const newPlant = {
     image: Image.value.trim()
 };
 plants.push(newPlant);
-   Display(plants);
+
 TotalPlante(plants)
+Display(plants);
+
    Form.reset(); 
     formDiv.classList.add("hidden");
 }

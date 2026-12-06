@@ -13,13 +13,11 @@ const BtnRecherche = document.querySelector('#search-city-btn')
 const searchBtn = document.querySelector('#search-input');
 const categoryFilter = document.querySelector('#category-filter');
 const sortSelect = document.querySelector('#sort-select');
-let currentPage = 1;
-const plantsPerPage = 6;
-const pagination = document.querySelector('#pagination');
-const emptyState = document.querySelector('#empty-state');
+    const plantsCount = document.querySelector('#plants-count')
+    
+TotalPlante(plantss);
 Display(plantss);
 calculatedKPIs(plantss);
-validation(plantss);
 
 
 /// afficher FORME if click of btn ajout de plant
@@ -73,10 +71,12 @@ if (boutton.dataset.action === "supprimer"){
     Display(plantss);
     calculatedKPIs(plantss);
 TotalPlante(plantss);
+validation(plantss);
         }
         else {
-                Display(plantss);
+ Display(plantss);
 TotalPlante(plantss);
+validation(plantss);
 
         }
 }
@@ -110,8 +110,6 @@ const weatherError = document.querySelector('#weather-error')
  weatherError.textContent = error.message;    }
 
 })
-    const plantsCount = document.querySelector('#plants-count')
-    plantsCount.textContent= plantss.length
 
 function applyFilters (){
     let result =[...plantss]
@@ -123,7 +121,7 @@ function applyFilters (){
         
         }
  
-        // filter categories 
+        // filter  BY categories 
         if (categoryFilter.value !== "all") {
         result = result.filter(plant =>  plant.category === categoryFilter.value);
           plantsCount.textContent= result.length;
