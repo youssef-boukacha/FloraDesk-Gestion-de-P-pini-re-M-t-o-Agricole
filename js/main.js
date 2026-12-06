@@ -1,5 +1,5 @@
 import { getPlants, informationDeCity } from "./api.js";
-import { Display, calculatedKPIs, afficherWeather} from "./ui.js";
+import { Display, calculatedKPIs, afficherWeather, TotalPlante} from "./ui.js";
 import { validation } from "./validation.js";
 let plantss = await getPlants();
 const AddPlants= document.querySelector('#add-plant-btn')
@@ -13,9 +13,14 @@ const BtnRecherche = document.querySelector('#search-city-btn')
 const searchBtn = document.querySelector('#search-input');
 const categoryFilter = document.querySelector('#category-filter');
 const sortSelect = document.querySelector('#sort-select');
+let currentPage = 1;
+const plantsPerPage = 6;
+const pagination = document.querySelector('#pagination');
+const emptyState = document.querySelector('#empty-state');
 Display(plantss);
 calculatedKPIs(plantss);
 validation(plantss);
+
 
 /// afficher FORME if click of btn ajout de plant
     AddPlants.addEventListener("click", () =>{ 
@@ -55,15 +60,25 @@ if (boutton.dataset.action === "modifier"){
 modifier(id);
 }
 if (boutton.dataset.action === "supprimer"){
-SupprimerPlante(id);
+
+    SupprimerPlante(id);
 }
 })
 
  function SupprimerPlante (id){
-    
+        const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
+        if (confirmation){
+
     plantss= plantss.filter(plant => plant.id != id);
     Display(plantss);
     calculatedKPIs(plantss);
+TotalPlante(plantss);
+        }
+        else {
+                Display(plantss);
+TotalPlante(plantss);
+
+        }
 }
 
 function modifier (id){
@@ -116,7 +131,8 @@ function applyFilters (){
  
  
     // 3. SORT
-    if (sortSelect.value === "name-asc") {result.sort((a, b) => a.name.localeCompare(b.name));
+    if (sortSelect.value === "name-asc") {
+        result.sort((a, b) => a.name.localeCompare(b.name));
 
     }
 
@@ -153,3 +169,5 @@ searchBtn.addEventListener("input", applyFilters);
 categoryFilter.addEventListener("change", applyFilters);
 
 sortSelect.addEventListener("change", applyFilters);
+
+

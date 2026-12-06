@@ -12,11 +12,10 @@ const RegexNom=/^[A-Za-zÀ-ÿ\s'-]+$/;
 const RegexNomScientifique=  /^[A-Z][a-z]+(\s[a-z]+)+$/;
 const RegexPrice= /^\d+(\.\d{1,2})?$/;
 const RegexQuantity=/^\d+$/;
-const regexImage = /^https?:\/\/.+\.(jpg|jpeg|png|webp)(\?.*)?$/i;
-const plantsCount = document.querySelector('#plants-count')
+const regexImage = /^(https?:\/\/)?[^\s]+$/i;
 
 
-import { Display } from "./ui.js";
+import { Display,TotalPlante } from "./ui.js";
 export function validation (plants){
 
     Form.addEventListener ("submit", (event)=>{
@@ -81,15 +80,15 @@ if ( !RegexPrice.test(Price.value)){
     isValid = "false";
 }
 
-if (Image.value.trim()===""){
-    document.querySelector('#img-error').textContent=("entrez lien de photo");
-    isValid = "false";
-}
+// if (Image.value.trim()===""){
+//     document.querySelector('#img-error').textContent=("entrez lien de photo");
+//     isValid = "false";
+// }
 
-else if ( !regexImage.test(Image.value)){
-   document.querySelector('#img-error').textContent=("L'URL de l'image est invalide.");
-   isValid = "false";
-}
+// else if ( !regexImage.test(Image.value)){
+//    document.querySelector('#img-error').textContent=("L'URL de l'image est invalide.");
+//    isValid = "false";
+// }
  
  if (isValid === "true")
     {
@@ -106,7 +105,7 @@ const newPlant = {
 };
 plants.push(newPlant);
    Display(plants);
-    plantsCount.textContent= plants.length
+TotalPlante(plants)
    Form.reset(); 
     formDiv.classList.add("hidden");
 }

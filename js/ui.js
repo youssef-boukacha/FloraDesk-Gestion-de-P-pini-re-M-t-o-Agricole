@@ -82,3 +82,9 @@ export function Display (plants){
 
     }
     
+export function TotalPlante (Totale){
+     document.querySelector('#plants-count').textContent= Totale.length;
+     return Totale;
+
+
+}
