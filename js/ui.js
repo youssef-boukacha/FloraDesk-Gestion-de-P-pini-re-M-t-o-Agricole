@@ -52,7 +52,7 @@ export function Display (plants){
     //// Valeur de l'inventaire
    const valeurLinventaire = data.reduce((totale, plant)=>
     {return totale+plant.price},0)
-   KPI3.textContent=`${valeurLinventaire} MAD`
+   KPI3.textContent=`${valeurLinventaire.toLocaleString("en-US")} MAD`
 }
 
  export function afficherWeather  (weather){
