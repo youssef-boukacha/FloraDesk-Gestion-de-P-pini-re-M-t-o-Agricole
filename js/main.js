@@ -1,7 +1,7 @@
 import { getPlants, informationDeCity } from "./api.js";
-import { Display, calculatedKPIs, afficherWeather, TotalPlante} from "./ui.js";
+import { Display, calculatedKPIs, afficherWeather, TotalPlante,checking} from "./ui.js";
 import { validation } from "./validation.js";
-let plantss = await getPlants();
+export let plantss = await getPlants();
 const AddPlants= document.querySelector('#add-plant-btn')
 const formDiv = document.querySelector("#plant-modal");
 const CloseBtn= document.querySelector('#close-modal-btn')
