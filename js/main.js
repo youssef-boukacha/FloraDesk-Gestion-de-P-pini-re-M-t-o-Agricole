@@ -14,7 +14,7 @@ const searchBtn = document.querySelector('#search-input');
 const categoryFilter = document.querySelector('#category-filter');
 const sortSelect = document.querySelector('#sort-select');
     const plantsCount = document.querySelector('#plants-count')
-    
+    validation(plantss)
 TotalPlante(plantss);
 Display(plantss);
 calculatedKPIs(plantss);
@@ -65,21 +65,20 @@ if (boutton.dataset.action === "supprimer"){
 
  function SupprimerPlante (id){
         const confirmation = confirm("Voulez-vous vraiment supprimer cette plante ?");
-        if (confirmation){
+        if (confirmation) {
+        const index = plantss.findIndex(plant => plant.id == id);
 
-    plantss= plantss.filter(plant => plant.id != id);
-    Display(plantss);
-    calculatedKPIs(plantss);
-TotalPlante(plantss);
-validation(plantss);
+        if (index !== -1) {
+            plantss.splice(index, 1);
         }
-        else {
- Display(plantss);
-TotalPlante(plantss);
-validation(plantss);
+         Display(plantss);
+        calculatedKPIs(plantss);
+        TotalPlante(plantss);
+       
 
         }
 }
+ 
 
 function modifier (id){
  const objectPlant = plantss.find (plant =>plant.id === id)

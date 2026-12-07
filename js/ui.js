@@ -38,7 +38,7 @@ export function Display (plants){
 }
                             //// FUNCTION FOR CALCULATED KPIs ////
                            
- export function calculatedKPIs (data){                                        
+ export function calculatedKPIs(data){                                        
     /// KPI TOTALE DE REFERENCE
     let totaleOfReference = data.filter(element => element.quantity > 0)
     const totaleReference = totaleOfReference.length;
