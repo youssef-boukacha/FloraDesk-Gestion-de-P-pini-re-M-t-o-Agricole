@@ -15,7 +15,7 @@ const RegexQuantity=/^\d+$/;
 const regexImage = /^(https?:\/\/)?[^\s]+$/i;
 
 
-import { Display,TotalPlante,calculatedKPIs,checking} from "./ui.js";
+import { Display,TotalPlante,calculatedKPIs} from "./ui.js";
 export function validation (plants){
     Form.addEventListener ("submit", (event)=>{
         console.log(plants.length)
@@ -103,7 +103,6 @@ const newPlant = {
     price: Number(Price.value),
     image: Image.value.trim()
 };
-checking(plants)
 plants.push(newPlant);
 calculatedKPIs(plants)
 TotalPlante(plants)

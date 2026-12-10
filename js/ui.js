@@ -81,18 +81,9 @@ export function Display (plants){
 
     }
     
-// export function TotalPlante (Totale){
-//      document.querySelector('#plants-count').textContent= Totale.length;
-//      return Totale;
+export function TotalPlante (Totale){
+     document.querySelector('#plants-count').textContent= Totale.length;
+     return Totale;
 
 
-// }
-// export function checking(data){
-//     const val = document.querySelector('#plant-name').value
-   
-//     const bolean = data.find(name => name.name===val)
-//     if (bolean){
-//          document.querySelector('#name-error').textContent="le nom deja existe";
-
-//     }
-// }
+}
