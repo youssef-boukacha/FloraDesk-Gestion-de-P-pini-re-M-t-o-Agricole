@@ -1,6 +1,6 @@
 import { getPlants, informationDeCity } from "./api.js";
 import { Display, calculatedKPIs, afficherWeather, TotalPlante} from "./ui.js";
-import { validation } from "./validation.js";
+import { validation, setPlantToEditId } from "./validation.js";
 export let plantss = await getPlants();
 const AddPlants= document.querySelector('#add-plant-btn')
 const formDiv = document.querySelector("#plant-modal");
@@ -14,6 +14,7 @@ const searchBtn = document.querySelector('#search-input');
 const categoryFilter = document.querySelector('#category-filter');
 const sortSelect = document.querySelector('#sort-select');
     const plantsCount = document.querySelector('#plants-count')
+    export let plantToEditId = null;
     validation(plantss)
 TotalPlante(plantss);
 Display(plantss);
@@ -22,7 +23,9 @@ calculatedKPIs(plantss);
 
 /// afficher FORME if click of btn ajout de plant
     AddPlants.addEventListener("click", () =>{ 
-    formDiv.classList.remove("hidden");
+       setPlantToEditId(null);
+
+        formDiv.classList.remove("hidden");
       forme.reset();
 
 })
@@ -80,20 +83,22 @@ if (boutton.dataset.action === "supprimer"){
 }
  
 
-function modifier (id){
- const objectPlant = plantss.find (plant =>plant.id === id)
+function modifier(id) {
+    const objectPlant = plantss.find(plant => plant.id === id);
 
- document.querySelector('#plant-name').value = objectPlant.name;
+    if (!objectPlant) return;
+
+    setPlantToEditId(id);
+
+    document.querySelector('#plant-name').value = objectPlant.name;
     document.querySelector('#scientific-name').value = objectPlant.scientificName;
     document.querySelector('#plant-price').value = objectPlant.price;
     document.querySelector('#plant-quantity').value = objectPlant.quantity;
     document.querySelector('#plant-image').value = objectPlant.image;
     document.querySelector('#plant-category').value = objectPlant.category;
     document.querySelector('#plant-exposure').value = objectPlant.exposition;
-  
-  formDiv.classList.remove('hidden')
 
-    
+    formDiv.classList.remove('hidden');
 }
 /////////   RECHERCHE POUR METEO DE VILLE
 BtnRecherche.addEventListener('click', async()=>{

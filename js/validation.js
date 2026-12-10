@@ -7,7 +7,7 @@ export const Quantity= document.querySelector('#plant-quantity');
 export const Image = document.querySelector('#plant-image');
 export const categories = document.querySelector('#plant-category');
 export const Exposition = document.querySelector('#plant-exposure');
-
+export let plantToEditId = null;
 const RegexNom=/^[A-Za-zÀ-ÿ\s'-]+$/;
 const RegexNomScientifique=  /^[A-Z][a-z]+(\s[a-z]+)+$/;
 const RegexPrice= /^\d+(\.\d{1,2})?$/;
@@ -16,6 +16,9 @@ const regexImage = /^(https?:\/\/)?[^\s]+$/i;
 
 
 import { Display,TotalPlante,calculatedKPIs} from "./ui.js";
+export function setPlantToEditId(id) {
+    plantToEditId = id;
+}
 export function validation (plants){
     Form.addEventListener ("submit", (event)=>{
         console.log(plants.length)
@@ -103,11 +106,29 @@ const newPlant = {
     price: Number(Price.value),
     image: Image.value.trim()
 };
-plants.push(newPlant);
-calculatedKPIs(plants)
-TotalPlante(plants)
+if (plantToEditId === null) {
+    // Ajouter une nouvelle plante
+    plants.push(newPlant);
+} else {
+    // Modifier une plante existante
+    const index = plants.findIndex(
+        plant => plant.id === plantToEditId
+    );
+
+    if (index !== -1) {
+        newPlant.id = plantToEditId;
+        plants[index] = newPlant;
+    }
+
+    plantToEditId = null;
+}
+
+calculatedKPIs(plants);
+TotalPlante(plants);
 Display(plants);
 
+Form.reset();
+formDiv.classList.add("hidden");
    Form.reset(); 
     formDiv.classList.add("hidden");
 }
